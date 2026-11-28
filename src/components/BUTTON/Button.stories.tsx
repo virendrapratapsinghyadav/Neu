@@ -1,136 +1,197 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { NeuButton } from "./Button";
 
-const meta: Meta<typeof NeuButton> = {
-  title: "Components/Button",
+import type { Meta, StoryObj } from '@storybook/react';
+import { fn } from 'storybook/test';
+
+import { NeuButton } from './Button';
+
+const meta = {
+  title: 'Components/Button',
   component: NeuButton,
-  tags: ['autodocs'],   
-};
+
+  tags: ['autodocs'],
+
+  args: {
+    onClick: fn(),
+  },
+
+} satisfies Meta<typeof NeuButton>;
 
 export default meta;
 
-type Story = StoryObj<typeof NeuButton>;
+type Story = StoryObj<typeof meta>;
+
 
 export const Default: Story = {
   args: {
-    children: "Click Me",
+    children: 'Default Button',
   },
 };
 
-export const Primary: Story = {
+export const AllVariants: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-4">
+      {(
+        ["default", "primary", "destructive", "warning"] as const
+      ).map((variant) => (
+        <NeuButton key={variant} variant={variant}>
+          {variant}
+        </NeuButton>
+      ))}
+    </div>
+  )
+};
+
+export const AllSizes: Story = {
+    render: () => (
+        <div className="flex flex-wrap items-center gap-4">
+            {(["small", "default", "large", "icon"] as const).map((size) => (
+                <NeuButton key={size} size={size}>
+                    {size === "icon" ? "★" : size}
+                </NeuButton>
+            ))}
+        </div>
+    ),
+};
+
+export const AllShapes: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-4">
+      {(
+        ["default", "pill"] as const
+      ).map((shape) => (
+        <NeuButton key={shape} shape={shape}>
+          {shape}
+        </NeuButton>
+      ))}
+    </div>
+  )
+};
+
+
+
+
+export const IconOnly: Story = {
   args: {
-    children: "Primary Button",
-    variant: "primary",
+    children: '★',
+    size: 'icon',
+    variant: 'primary',
+    shape: 'default',
   },
 };
 
-export const Destructive: Story = {
+export const DestructiveIcon: Story = {
   args: {
-    children: "Delete",
-    variant: "destructive",
-  },
-};
-
-export const Warning: Story = {
-  args: {
-    children: "Warning",
-    variant: "warning",
-    shape: "circle"
-  }
-}
-
-export const Nonworking: Story = {
-  args: {
-    children: "Disabled",
-    variant: "warning",
-    shape: "circle",
-    disabled: true
-  }
-}
-
-
-export const Icon: Story = {
-  args: {
-    children: "★",
-    size: "icon",
-    variant: "warning",
-    shape: "circle",
-  },
-};
-
-
-export const customClassName: Story = {
-  args: {
-    children:"Custom",
-    className: "bg-pink-500 text-black",
-  },
-}
-
-
-export const longText: Story = {
-  args: {
-    children: "This is a very long button label for testing purposes used in storybook. So i think we are now having some issues here with the long test cases in margin padding.",
-    className: "whitespace-nowrap bg-green-600 border-pink-500 text-white"
-  }
-}
-
-
-export const PrimaryIcon: Story = {
-  args: {
-    children: "★",
-    variant: "primary",
-    size: "icon",
-    shape: "circle",
-  },
-};
-
-export const destructiveIcon: Story = {
-  args: {
-    children: "🫠",
-    variant: "destructive",
-    className: "bg-amber-500",
-    size: "icon",
-    shape: "circle",
+    children: '🗑️',
+    size: 'icon',
+    variant: 'destructive',
+    shape: 'pill',
   },
 };
 
 
-export const AnchorRender: Story = {
+
+export const Disabled: Story = {
   args: {
-    children: "Go to Google",
+    children: 'Disabled',
+    variant: 'primary',
+    disabled: true,
+  },
+};
+
+
+
+export const ShortLabel: Story = {
+  args: {
+    children: 'OK',
+  },
+};
+
+export const LongLabel: Story = {
+  args: {
+    children:
+      'This is a very long button label used to test text wrapping, padding, margins and layout behavior.',
+  },
+};
+
+export const SpecialCharacters: Story = {
+  args: {
+    children: 'Save & Continue →',
+    variant: 'primary',
+  },
+};
+
+export const EmojiContent: Story = {
+  args: {
+    children: '🚀 Launch',
+    variant: 'primary',
+  },
+};
+
+
+export const CustomClassName: Story = {
+  args: {
+    children: 'Custom Styled Button',
+    className: 'bg-pink-500 text-black',
+  },
+};
+
+export const CustomLongContent: Story = {
+  args: {
+    children: 'Long content with custom styling',
+    className: 'whitespace-nowrap bg-green-600 text-white border border-pink-500',
+  },
+};
+
+
+
+export const AsAnchor: Story = {
+  args: {
+    children: 'Visit Google',
     render: <a href="https://google.com" />,
+    variant: 'primary',
   },
 };
 
 
-// for checking submit i created form story
-export const FormTest: Story = {
-  render: () => {
-    return (
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          alert("Form submitted");
-        }}
-        onReset={() => {
-          alert("Form reset");
-        }}
-        className="flex gap-4"
-      >
-        <input
-          name="test"
-          placeholder="Type something"
-          className="border p-2"
-        />
+export const FormSubmit: Story = {
+  render: () => (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        alert('Form submitted successfully!');
+      }}
+      className="flex items-center gap-4"
+    >
+      <input
+        name="test"
+        placeholder="Enter something"
+        className="border p-2"
+      />
 
-        <NeuButton type="submit" variant="primary" disabled>
-          Submit
-        </NeuButton>
+      <NeuButton type="submit" variant="primary">
+        Submit
+      </NeuButton>
+    </form>
+  ),
+};
 
-        <NeuButton type="reset" variant="warning">
-          Reset
-        </NeuButton>
-      </form>
-    );
-  },
+export const FormReset: Story = {
+  render: () => (
+    <form
+      onReset={() => {
+        alert('Form reset!');
+      }}
+      className="flex items-center gap-4"
+    >
+      <input
+        name="test"
+        defaultValue=""
+        className="border p-2"
+      />
+
+      <NeuButton type="reset" variant="warning">
+        Reset
+      </NeuButton>
+    </form>
+  ),
 };

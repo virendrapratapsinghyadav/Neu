@@ -114,7 +114,7 @@ export const Required: Story = {
 
       <span className="text-sm">
         Accept terms and conditions
-        <span className="text-destructive"> *</span>
+        <span className="text-red-800"> *</span>
       </span>
     </div>
   ),
@@ -141,7 +141,7 @@ export const Invalid: Story = {
 
         <p
           id="terms-error"
-          className="text-sm text-destructive"
+          className="text-sm text-red-800"
         >
           You must accept the terms before continuing.
         </p>
@@ -178,8 +178,9 @@ export const MultipleCheckbox: Story = {
 
                     <NeuCardDescription className="flex flex-col gap-2">
                         {items.map((item, index) => (
-                            <div key={item} className="flex items-start gap-2">
+                            <div key={item}  className="flex items-start gap-2">
                                 <NeuCheckbox
+                                    aria-label={item}
                                     checked={selectedItems[index]}
                                     onCheckedChange={(checked) => {
                                         setSelectedItems((prev) =>

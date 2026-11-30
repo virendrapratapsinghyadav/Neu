@@ -185,6 +185,7 @@ export const FormReset: Story = {
     >
       <input
         name="test"
+        aria-label='Test-input'
         defaultValue=""
         className="border p-2"
       />

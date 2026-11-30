@@ -69,16 +69,16 @@ function App() {
                   </div>
                 </div>
                 <div className='flex items-center justify-center gap-6'>
-                  <NeuButton aria-label='Previous Track' variant={'primary'} size={'icon'} shape={'circle'}>
+                  <NeuButton aria-label='Previous Track' variant={'primary'} size={'icon'} shape={'pill'}>
                     <SkipBack className='w-5 h-5' />
                   </NeuButton>
-                  <NeuButton aria-label={isPlaying ? "Pause" : "Play"} variant={'primary'} size={'icon'} shape={'circle'}
+                  <NeuButton aria-label={isPlaying ? "Pause" : "Play"} variant={'primary'} size={'icon'} shape={'pill'}
                     onClick={() => setIsPlaying(!isPlaying)}>
                     {
                       isPlaying ? <Pause className='w-5 h-5' /> : <Play className='w-5 h-5' />
                     }
                   </NeuButton>
-                  <NeuButton aria-label="Next Track" variant={'primary'} size={'icon'} shape={'circle'}>
+                  <NeuButton aria-label="Next Track" variant={'primary'} size={'icon'} shape={'pill'}>
                     <SkipForward className='w-5 h-5' />
                   </NeuButton>
                 </div>
@@ -165,14 +165,14 @@ function App() {
                 Track your weekly move goals here
               </NeuCardDescription>
               <div className='flex gap-6 items-center justify-center mt-4'>
-                <NeuButton size={'icon'} shape={'circle'} aria-label="Decrease daily calorie goal">
+                <NeuButton size={'icon'} shape={'pill'} aria-label="Decrease daily calorie goal">
                   <Minus />
                 </NeuButton>
                 <div className='text-center'>
                   <NeuCardTitle className='text-2xl'>350</NeuCardTitle>
                   <p>CALORIES/DAY</p>
                 </div>
-                <NeuButton size={'icon'} shape={'circle'} aria-label="Increase daily calorie goal">
+                <NeuButton size={'icon'} shape={'pill'} aria-label="Increase daily calorie goal">
                   <Plus />
                 </NeuButton>
               </div>

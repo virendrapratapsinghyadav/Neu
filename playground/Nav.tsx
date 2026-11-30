@@ -9,7 +9,7 @@ function Nav() {
     return(
         <nav className='py-8 px-12 flex justify-between items-center'>
             <h1 className='font-bold'>Neumorphism UI</h1>
-            <NeuButton size={'icon'} shape={"circle"} onClick={()=>setTheme(theme === "light" ? "dark" : "light")}>
+            <NeuButton size={'icon'} shape={"pill"} onClick={()=>setTheme(theme === "light" ? "dark" : "light")}>
                 {
                     theme === "light" ? 
                     <Moon className='h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90 '/> 

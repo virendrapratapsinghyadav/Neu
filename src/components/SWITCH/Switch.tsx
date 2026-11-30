@@ -6,11 +6,15 @@ import { switchVariants, thumbVariants } from "./Switch.styles";
 function NeuSwitch(props: SwitchProps) {
 
     const mergedProps = mergeProps(props,{
-        className: switchVariants()
+        className: switchVariants({
+            size: props.size
+        })
     });
 
     const thumbProps = mergeProps(props,{
-        className: thumbVariants()
+        className: thumbVariants({
+            size: props.size
+        })
     });
 
     return(

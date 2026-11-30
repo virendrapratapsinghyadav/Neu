@@ -102,3 +102,33 @@ export const Controlled: Story = {
         )
     }
 }
+
+export const Zero: Story = {
+    args: {
+        "aria-label": "Zero progress",
+        value: 0,
+    },
+};
+
+export const Complete: Story = {
+    args: {
+        "aria-label": "Complete progress",
+        value: 100,
+    },
+};
+
+export const CustomValues: Story = {
+    render: () => (
+        <div className="flex flex-col gap-6">
+            {[25, 50, 75, 90].map((value) => (
+                <div key={value} className="flex flex-col gap-2">
+                    <p className="text-sm">{value}%</p>
+                    <NeuProgress
+                        aria-label={`${value}% progress`}
+                        value={value}
+                    />
+                </div>
+            ))}
+        </div>
+    ),
+};
